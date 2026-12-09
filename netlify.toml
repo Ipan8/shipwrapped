@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+# Node 20+ for the OpenAI SDK in Functions.
+[functions."*"]
+  node_bundler = "esbuild"

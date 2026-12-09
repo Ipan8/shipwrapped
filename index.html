@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShipWrapped — Your 2026 in code, unwrapped</title>
+  <meta name="description" content="Type any GitHub username and AI turns a year of public code into a Wrapped-style story — stats, awards, and a roast or a celebration. No login. Free." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5A524'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='%231A1408' font-family='system-ui'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-tone="celebrate">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home">🎁 ShipWrapped</a>
+      <span class="badge">Netlify Unwrapped · Track 2</span>
+    </header>
+
+    <main>
+      <!-- LANDING -->
+      <section id="view-landing" class="view">
+        <p class="eyebrow">YEAR IN REVIEW · 2026</p>
+        <h1>Your 2026 in code, <span class="accent">unwrapped.</span></h1>
+        <p class="lede">Type any GitHub username. AI reads a year of public code and tells the story back — the stats, the awards, and either a celebration or a roast.</p>
+
+        <form id="form-unwrap" autocomplete="off">
+          <label class="sr-only" for="input-username">GitHub username</label>
+          <div class="input-row">
+            <span class="at">@</span>
+            <input id="input-username" type="text" placeholder="torvalds" maxlength="39" spellcheck="false" />
+            <button class="btn-primary" type="submit">Unwrap my year</button>
+          </div>
+        </form>
+
+        <div class="tone-row" role="group" aria-label="Story tone">
+          <span class="tone-label">Tone:</span>
+          <button class="tone-btn is-active" type="button" data-tone="celebrate">🎉 Celebrate</button>
+          <button class="tone-btn" type="button" data-tone="roast">😈 Roast</button>
+        </div>
+
+        <p class="samples">Try:
+          <button class="chip" type="button" data-user="torvalds">torvalds</button>
+          <button class="chip" type="button" data-user="sindresorhus">sindresorhus</button>
+          <button class="chip" type="button" data-user="gaearon">gaearon</button>
+          <button class="chip" type="button" data-user="yyx990803">yyx990803</button>
+        </p>
+
+        <button class="btn-ghost" type="button" id="btn-demo">▶ See the instant demo — no username needed</button>
+
+        <ul class="assurances">
+          <li>Public GitHub data only</li>
+          <li>No login, no signup</li>
+          <li>Nothing is stored</li>
+          <li>Story written by Netlify AI Gateway</li>
+        </ul>
+      </section>
+
+      <!-- LOADING -->
+      <section id="view-loading" class="view" hidden>
+        <h2 id="loading-title">Unwrapping <span id="loading-user">@…</span></h2>
+        <ol class="steps" id="loading-steps">
+          <li data-step="fetch">Fetching the public profile</li>
+          <li data-step="stats">Counting stars, repos &amp; languages</li>
+          <li data-step="ai">AI is writing your story…</li>
+        </ol>
+        <p class="muted">This usually takes about 20 seconds.</p>
+      </section>
+
+      <!-- ERROR -->
+      <section id="view-error" class="view" hidden>
+        <h2>That didn't unwrap.</h2>
+        <p id="error-text">Something went wrong.</p>
+        <div class="row">
+          <button class="btn-primary" type="button" id="btn-retry">Try again</button>
+          <button class="btn-ghost" type="button" id="btn-error-demo">See the demo instead</button>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section id="view-story" class="view" hidden>
+        <div class="story-head">
+          <div class="story-user">
+            <span class="avatar-wrap">
+              <span class="avatar-fallback" id="story-initials" aria-hidden="true">?</span>
+              <img id="story-avatar" alt="" width="48" height="48" />
+            </span>
+            <div>
+              <strong id="story-name">—</strong>
+              <span id="story-handle">@—</span>
+            </div>
+          </div>
+          <span class="pill" id="story-ai-badge">AI story</span>
+        </div>
+        <p class="story-title" id="story-title">—</p>
+        <p class="story-intro" id="story-intro">—</p>
+
+        <div class="progress" id="story-progress" aria-hidden="true"></div>
+
+        <div class="card" id="story-card">
+          <p class="card-stat" id="card-stat">—</p>
+          <p class="card-label" id="card-label">—</p>
+          <p class="card-text" id="card-text">—</p>
+        </div>
+
+        <div class="story-nav">
+          <button class="nav-btn" type="button" id="btn-prev" aria-label="Previous card">←</button>
+          <span class="counter" id="story-counter">1 / 8</span>
+          <button class="nav-btn" type="button" id="btn-next" aria-label="Next card">→</button>
+        </div>
+
+        <div class="story-actions">
+          <button class="btn-ghost" type="button" id="btn-retone">Switch to roast 🔥</button>
+          <button class="btn-ghost" type="button" id="btn-share">Share my year ↗</button>
+          <button class="btn-ghost" type="button" id="btn-again">Unwrap someone else</button>
+        </div>
+        <p class="fineprint" id="story-fineprint">Based on public GitHub activity in 2026. Numbers come from the public GitHub API; the story is written by AI from those numbers only.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built for <strong>Netlify Unwrapped</strong> · Year in Review · Powered by <strong>Netlify AI Gateway</strong> — the story is generated by an LLM through a Netlify Function; no provider keys are stored in the app.</p>
+      <p class="muted">ShipWrapped is an original hackathon entry. Not affiliated with GitHub or Spotify.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

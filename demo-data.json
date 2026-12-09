@@ -1,0 +1,50 @@
+{
+  "username": "torvalds",
+  "name": "Linus Torvalds",
+  "bio": null,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/1024025?v=4",
+  "profileUrl": "https://github.com/torvalds",
+  "accountAgeYears": 15,
+  "followers": 334489,
+  "publicRepos": 13,
+  "totalStars": 271587,
+  "totalForks": 68438,
+  "topLanguages": [
+    {
+      "language": "C",
+      "repos": 10
+    },
+    {
+      "language": "OpenSCAD",
+      "repos": 1
+    },
+    {
+      "language": "C++",
+      "repos": 1
+    }
+  ],
+  "topRepo": {
+    "name": "linux",
+    "stars": 257829,
+    "forks": 67208,
+    "language": "C",
+    "description": "Linux kernel source tree"
+  },
+  "newestRepoYear": {
+    "name": "makera-pcb",
+    "created_at": "2026-11-27T22:03:03Z",
+    "language": null
+  },
+  "reposCreatedYear": 4,
+  "reposUpdatedYear": 8,
+  "busiestMonth": "2026-11",
+  "busiestMonthPushes": 2,
+  "oldestRepo": {
+    "name": "linux",
+    "created_at": "2011-09-04T22:48:12Z"
+  },
+  "year": 2026,
+  "demo": true,
+  "snapshotDate": "2026-12-09",
+  "snapshotNote": "Real public GitHub data snapshot — used for the instant demo so the app always works even when the GitHub API is rate-limited."
+}
