@@ -9,11 +9,17 @@
   node_bundler = "esbuild"
 
 # Security headers. CSP allows only: own assets, GitHub API (browser fetch),
-# GitHub avatars. No inline scripts exist in the app.
+# GitHub avatars. No inline scripts exist in the app itself, but Netlify
+# injects its HUD script (/.netlify/scripts/hud) into production HTML and
+# that script inserts one inline <script> + inline styles — blocked by a
+# strict CSP, producing console errors on the live site (found in live QC
+# 11 Dec 2026, verify-2026-12-11-live/). Allow exactly that inline script by
+# hash (from Chromium's CSP error) and inline styles (app bars also set
+# element.style widths); script execution otherwise stays 'self'-only.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"

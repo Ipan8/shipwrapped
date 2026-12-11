@@ -11,7 +11,7 @@
 - **Live site URL:** https://shipwrapped-4e5d.netlify.app/
 - **Netlify team:** _(Ivan fills in — slug from app.netlify.com/teams/<slug>)_
 - **Code repo URL (optional):** https://github.com/Ipan8/shipwrapped
-- **Demo video link:** _(Ivan fills in — upload `video-demo/shipwrapped-demo.mp4` to YouTube as unlisted, paste link here)_
+- **Demo video link:** https://youtu.be/VTPI4O3YiuM (unlisted, uploaded 11 Dec 2026)
 
 ## How does your app use the primitive?
 
