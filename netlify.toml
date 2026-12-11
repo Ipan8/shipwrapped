@@ -7,3 +7,13 @@
 # Node 20+ for the OpenAI SDK in Functions.
 [functions."*"]
   node_bundler = "esbuild"
+
+# Security headers. CSP allows only: own assets, GitHub API (browser fetch),
+# GitHub avatars. No inline scripts exist in the app.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

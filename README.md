@@ -4,7 +4,7 @@
 a year of public code into a Wrapped-style story — stats, awards, and either a
 celebration or a roast. No login, no signup, free.
 
-- **Live site:** _(added at deploy — see Deploy below)_
+- **Live site:** https://shipwrapped-4e5d.netlify.app/
 - **Primitive used:** Netlify AI Gateway — the story, awards, and roast are written
   by an LLM called through a Netlify Function. Without the gateway, the app is a
   stats table; the narrative is the product.
@@ -17,16 +17,22 @@ celebration or a roast. No login, no signup, free.
 
 1. The browser fetches public GitHub data directly (`api.github.com`, CORS-enabled):
    profile + repos (2–3 calls, rate limit is per visitor IP).
-2. `stats.js` aggregates it — total stars/forks, top languages, most-starred repo,
-   busiest month, repos created/updated in 2026. Every number is real; nothing is
-   invented.
+2. `stats.js` aggregates it with lifetime and calendar-2026 metrics kept
+   strictly separate (lifetime stars/forks/followers/most-starred repo vs
+   2026 repos created/pushed, active months, languages of repos active in
+   2026). Contributions/commit counts are not in the unauthenticated public
+   API, so they are labelled unavailable, never estimated.
 3. `POST /api/generate` sends the stats to the Netlify Function, which asks the
-   AI Gateway to write the story as JSON: title, intro, 5–6 story cards, 3 awards,
-   share text. Tone toggle: Celebrate / Roast.
+   AI Gateway to write narrative text for nine deterministic story slides
+   (Year in Numbers → Final Wrapped); the app renders every number itself, so
+   cards, recap, and share PNG cannot drift. Tone: Celebrate / Roast.
 4. Story cards render vertically with progress segments, keyboard/tap navigation,
-   and a share slide (Web Share API + clipboard fallback).
+   a recap slide (numbers grid, language bars, monthly activity), and a share panel:
+   branded PNG download (feed 1080×1350 + story 1080×1920, rendered on canvas
+   from the same stats), Share on X / LinkedIn, copy share link (?u=&tone=,
+   re-fetched publicly by the recipient), Web Share API + clipboard fallback.
 5. **Instant demo:** the demo button uses `demo-data.json`, a snapshot of real
-   public GitHub data (Linus Torvalds, fetched 9 Dec 2026) — the app always works,
+   public GitHub data (Linus Torvalds, fetched 11 Dec 2026) — the app always works,
    even when the GitHub API is rate-limited.
 
 ## Run locally

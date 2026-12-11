@@ -257,3 +257,40 @@ h1 .accent { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Improvement pass 2026-12-11: form errors, focus, recap viz, share panel */
+.form-error { color: #ff8a80; font-size: 14px; margin: 10px 4px 0; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.input-row:focus-within { border-color: var(--accent); }
+.btn-primary:hover, .btn-ghost:hover, .chip:hover, .tone-btn:hover, .nav-btn:not(:disabled):hover { border-color: var(--accent); }
+.btn-ghost, .tone-btn, .chip { min-height: 44px; }
+.chip { padding: 8px 12px; }
+.card { touch-action: pan-y; user-select: none; }
+.swipe-hint { color: var(--muted); font-size: 12px; text-align: center; margin: 8px 0 0; }
+.share-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; background: var(--surface); }
+.share-title { font-weight: 800; margin: 0 0 12px; }
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.share-grid .btn-ghost { width: 100%; }
+.recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 18px 0 6px; }
+.recap-grid strong { display: block; font-size: 22px; color: var(--accent); overflow-wrap: anywhere; }
+.recap-grid span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.viz-title { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 18px 0 8px; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; }
+.bar-row i { height: 10px; background: rgba(245,239,230,.12); border-radius: 999px; overflow: hidden; display: block; }
+.bar-row i b { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar-row em { font-style: normal; color: var(--muted); text-align: right; }
+.month-chart { display: flex; align-items: flex-end; gap: 6px; height: 92px; }
+.month-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.month-col i { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 4px; display: block; }
+.month-col span { color: var(--muted); font-size: 11px; }
+@media (max-width: 420px) {
+  h1 { font-size: 36px; }
+  .input-row { flex-wrap: wrap; border-radius: 24px; padding: 10px 12px; }
+  .input-row input { flex-basis: calc(100% - 30px); padding: 8px 0; }
+  .input-row .btn-primary { width: 100%; }
+  .share-grid, .assurances { grid-template-columns: 1fr; }
+  .card { min-height: 340px; padding: 24px 20px; }
+  .card-stat { font-size: 44px; }
+}
+
+.card-kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#f5a524);margin:0 0 .5rem}
